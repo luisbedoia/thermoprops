@@ -177,6 +177,18 @@ async function reply(
   switch (m.method) {
     case "initialize": {
       const asked = m.params?.protocolVersion;
+      // Which client connects ("claude-ai", "cursor"…): the server is
+      // stateless, so its calls cannot be tied to it, but the counts can.
+      const client = m.params?.clientInfo as
+        { name?: unknown; version?: unknown } | undefined;
+      console.log(
+        JSON.stringify({
+          initialize: String(client?.name ?? "").slice(0, 60) || null,
+          version: String(client?.version ?? "").slice(0, 30) || null,
+          protocol: typeof asked === "string" ? asked.slice(0, 20) : null,
+          agent: agent?.slice(0, 80) ?? null,
+        }),
+      );
       return result(m.id, {
         protocolVersion:
           typeof asked === "string" && VERSIONS.includes(asked)

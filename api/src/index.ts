@@ -185,8 +185,12 @@ async function solve(
       agent: agent?.slice(0, 80) ?? null,
     }),
   );
+  // Only a calculation is kept: a script that solved no state (a client's
+  // probe, a typo) is answered with the long address, which costs nothing.
+  const solved = result.states.some((s) => s.state);
   const link =
-    (await shortLink(env.LINKS, origin, source)) ?? worksheetLink(source);
+    (solved && (await shortLink(env.LINKS, origin, source))) ||
+    worksheetLink(source);
   return answer(result, link);
 }
 
@@ -264,6 +268,15 @@ export default {
             headers: { "content-type": "text/plain; charset=utf-8" },
           },
         );
+      // Who opens it: a person from an assistant's answer (its Referer), or
+      // a crawler. Neither the script nor an address is logged.
+      console.log(
+        JSON.stringify({
+          opened: short[1],
+          referer: request.headers.get("referer")?.slice(0, 120) ?? null,
+          agent: request.headers.get("user-agent")?.slice(0, 80) ?? null,
+        }),
+      );
       // After the redirect: the visitor does not wait for the write.
       ctx.waitUntil(touch(env.LINKS, short[1]).catch(() => {}));
       return new Response(null, {
