@@ -13,7 +13,8 @@
 //   (/fluids/r134a/, /es/fluidos/r134a/): its constants, saturation table and
 //   diagrams, worked out here with CoolProp and written into the page with
 //   the data it was rendered from (src/fluids).
-// - Generates sitemap.xml.
+// - Generates sitemap.xml, each page dated by the last commit to its sources.
+import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync, mkdirSync, writeFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -369,13 +370,65 @@ const SITEMAP_PATHS = [
     ...fluids.summaries.map((f) => fluidsRoute(locale, f.slug)),
   ]),
 ];
-// No <lastmod>: the build date would change every URL's on every release,
-// and search engines learn to ignore a sitemap's dates when they do.
-const urls = SITEMAP_PATHS.map(
-  (path) => `  <url>
-    <loc>${SITE_URL}${path && `${path}/`}</loc>
-  </url>`,
-).join("\n");
+// <lastmod> is the day a page's content last changed, not the build's: one
+// date for every URL on every release would teach search engines to ignore
+// them. So a release moves only the dates of the pages it changed.
+const git = (...args) =>
+  execFileSync("git", args, { encoding: "utf8", stdio: "pipe" }).trim();
+let dated = false;
+try {
+  // A shallow clone knows one commit: it would date every page to it.
+  dated = git("rev-parse", "--is-shallow-repository") === "false";
+} catch {
+  // No git here: no dates.
+}
+if (!dated)
+  console.warn("postbuild: no git history here, sitemap.xml has no <lastmod>");
+
+const NOT_TESTS = ":(exclude,glob)**/__tests__/**";
+/** The day of the last commit to `paths` ("2026-12-13"), or "" for none. */
+const lastCommit = (paths, ...options) =>
+  git("log", "-1", "--format=%cs", ...options, "--", ...paths, NOT_TESTS);
+/** The latest of the days, or "" when none is known. */
+const latest = (...days) => days.filter(Boolean).sort().at(-1) ?? "";
+
+// Each page's sources: its view and what is written into its HTML. The
+// fluids' pages also change with CoolProp, whose numbers fill them.
+const PAGE_SOURCES = {
+  "": ["src/landing", "src/pages.ts", "index.html"],
+  explorer: ["src/Input.tsx", "src/workspace", "src/pages.ts"],
+  worksheet: ["src/script", "src/dsl", "src/pages.ts"],
+  links: ["src/links", "src/pages.ts"],
+  fluids: ["src/fluids"],
+};
+const lastmods = new Map();
+/** The day `path`'s page last changed, or "" if unknown. */
+function lastmod(path) {
+  if (!dated) return "";
+  const page = /^(es\/fluidos|fluids)(\/|$)/.test(path)
+    ? "fluids"
+    : path === "es"
+      ? ""
+      : path;
+  if (!(page in PAGE_SOURCES)) return "";
+  if (!lastmods.has(page))
+    lastmods.set(
+      page,
+      latest(
+        lastCommit(PAGE_SOURCES[page]),
+        page === "fluids" &&
+          lastCommit(["package.json"], "-G", '"@luisbedoia/coolprop-rs-wasm"'),
+      ),
+    );
+  return lastmods.get(page);
+}
+
+const urls = SITEMAP_PATHS.map((path) => {
+  const day = lastmod(path);
+  return `  <url>
+    <loc>${SITE_URL}${path && `${path}/`}</loc>${day ? `\n    <lastmod>${day}</lastmod>` : ""}
+  </url>`;
+}).join("\n");
 
 writeFileSync(
   join(DIST, "sitemap.xml"),

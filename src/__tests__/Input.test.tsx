@@ -51,7 +51,7 @@ describe("SettingsView, with a workspace saved in this browser", () => {
     fireEvent.click(
       screen.getByRole("link", { name: /Continue with Water · 1 state/ }),
     );
-    expect(screen.getByTestId("where").textContent).toBe("/workspace" + SAVED);
+    expect(screen.getByTestId("where").textContent).toBe("/workspace/" + SAVED);
   });
 
   it("asks before starting a new one, and keeps the saved one if not", () => {

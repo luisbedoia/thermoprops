@@ -164,7 +164,7 @@ describe("the built pages", { timeout: 30_000 }, () => {
     expect(meta.fluidDescription(water)).toContain(
       "normal boiling point (99.97 °C)",
     );
-    expect(html).toContain('href="/fluids/r134a"');
+    expect(html).toContain('href="/fluids/r134a/"');
     expect(html).toContain("<svg");
     expect(meta.fluidTitle(water)).toMatch(/^Steam tables – Saturated/);
     const r134a = await fluidPage(
@@ -196,7 +196,7 @@ describe("the built pages", { timeout: 30_000 }, () => {
     const { html, meta } = await built("es", "/es/fluidos/water", es);
     expect(html).toContain("Tabla de saturación");
     expect(html).toContain("Tabla de vapor sobrecalentado");
-    expect(html).toContain('href="/es/fluidos/r134a"');
+    expect(html).toContain('href="/es/fluidos/r134a/"');
     expect(meta.fluidTitle(es)).toBe(
       "Tablas de vapor – Agua saturada y sobrecalentada | Thermoprops",
     );
@@ -209,6 +209,6 @@ describe("the built pages", { timeout: 30_000 }, () => {
   it("write the index, with every fluid", async () => {
     const { html } = await built("en", "/fluids", summaries);
     expect(html).toContain("Fluids and refrigerants");
-    expect(html).toContain('href="/fluids/carbondioxide"');
+    expect(html).toContain('href="/fluids/carbondioxide/"');
   });
 });

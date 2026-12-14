@@ -4,7 +4,7 @@ import { exampleLink } from "../lib/examples";
 import { useSavedWork } from "../lib/useSavedWork";
 import { LiveCycle } from "./LiveCycle";
 import { DemoVideo } from "./DemoVideo";
-import { locale, localizedPath, tr } from "../i18n";
+import { folder, locale, localizedPath, tr } from "../i18n";
 import "./Landing.css";
 
 const EXAMPLES = [
@@ -69,10 +69,10 @@ export function Landing() {
               )}
             </p>
             <div className="landing__cta">
-              <Link to="/worksheet" className="landing__primary">
+              <Link to="/worksheet/" className="landing__primary">
                 {worksheetAction} <ArrowRight aria-hidden="true" />
               </Link>
-              <Link to="/explorer" className="landing__secondary">
+              <Link to="/explorer/" className="landing__secondary">
                 {openExplorer} <ArrowRight aria-hidden="true" />
               </Link>
             </div>
@@ -107,7 +107,7 @@ export function Landing() {
               )}
             </p>
             <div className="landing__actions">
-              <Link to="/worksheet" className="landing__primary">
+              <Link to="/worksheet/" className="landing__primary">
                 {worksheetAction} <ArrowRight aria-hidden="true" />
               </Link>
               {worksheet && (
@@ -153,7 +153,7 @@ export function Landing() {
             </p>
             <div className="landing__actions">
               {/* Its settings page offers to continue or to start again. */}
-              <Link to="/explorer" className="landing__outline">
+              <Link to="/explorer/" className="landing__outline">
                 {openExplorer} <ArrowRight aria-hidden="true" />
               </Link>
               {explorer && (
@@ -210,7 +210,7 @@ export function Landing() {
           <ul>
             <li>
               <h3>
-                <Link to={localizedPath("/fluids", locale)!}>
+                <Link to={folder(localizedPath("/fluids", locale)!)}>
                   {tr(
                     "30 fluids and refrigerants",
                     "30 fluidos y refrigerantes",

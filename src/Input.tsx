@@ -170,7 +170,7 @@ export function SettingsView() {
             </p>
             <Link
               className="settings__resume-link"
-              to={{ pathname: "/workspace", search: resume.search }}
+              to={{ pathname: "/workspace/", search: resume.search }}
             >
               {tr("Continue with", "Continuar con")} {resume.summary}{" "}
               <ArrowRight aria-hidden="true" />

@@ -26,10 +26,10 @@ describe("Home", () => {
     );
     expect(
       screen.getByRole("link", { name: /Open the Worksheet/ }),
-    ).toHaveAttribute("href", "/worksheet");
+    ).toHaveAttribute("href", "/worksheet/");
     expect(
       screen.getByRole("link", { name: /Open the State Explorer/ }),
-    ).toHaveAttribute("href", "/explorer");
+    ).toHaveAttribute("href", "/explorer/");
     expect(screen.getByRole("link", { name: "Brayton cycle" })).toBeVisible();
     expect(screen.queryByRole("link", { name: /Blank/ })).toBeNull();
   });
@@ -61,10 +61,10 @@ describe("Home", () => {
     expect(screen.getByText(/Saved: R134a · 1 state/)).toBeVisible();
     expect(
       screen.getByRole("link", { name: /Continue with Water · 1 state/ }),
-    ).toHaveAttribute("href", `/workspace${search}`);
+    ).toHaveAttribute("href", `/workspace/${search}`);
     expect(
       screen.getByRole("link", { name: "Start a new workspace" }),
-    ).toHaveAttribute("href", "/explorer");
+    ).toHaveAttribute("href", "/explorer/");
   });
 
   it("stands in for the landing in the installed app", async () => {

@@ -109,7 +109,7 @@ function Content({ page }: { page: Page }) {
       <div className="fluid__cta">
         <Link
           className="fluid__primary"
-          to={{ pathname: "/explorer", search: `?fluid=${data.name}` }}
+          to={{ pathname: "/explorer/", search: `?fluid=${data.name}` }}
           onClick={() =>
             track("fluid_open_app", { fluid: data.name, to: "explorer" })
           }
@@ -120,7 +120,7 @@ function Content({ page }: { page: Page }) {
         <Link
           className="fluid__secondary"
           to={{
-            pathname: "/worksheet",
+            pathname: "/worksheet/",
             search: `?${new URLSearchParams({ s: source })}`,
           }}
           onClick={() =>

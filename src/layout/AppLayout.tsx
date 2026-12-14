@@ -7,6 +7,7 @@ import { appTitle, pageTitle } from "../pages";
 import { useInstalled } from "../lib/installed";
 import {
   LOCALE_NAMES,
+  folder,
   landingPath,
   localizedPath,
   locale,
@@ -39,7 +40,7 @@ export function AppLayout() {
         {tr("Skip to content", "Ir al contenido")}
       </a>
       <header className="app-header">
-        <Link to={landingPath()} className="brand-title">
+        <Link to={folder(landingPath())} className="brand-title">
           Thermoprops
         </Link>
         <div className="app-header__actions">
@@ -71,10 +72,10 @@ export function AppLayout() {
       </main>
       <footer className="app-footer">
         <nav className="app-footer__links" aria-label={tr("Site", "Sitio")}>
-          <Link to={localizedPath("/fluids", locale)!}>
+          <Link to={folder(localizedPath("/fluids", locale)!)}>
             {tr("Fluid properties", "Propiedades de fluidos")}
           </Link>
-          <Link to="/links">
+          <Link to="/links/">
             {tr("Link to a calculation", "Enlazar un cálculo")}
           </Link>
         </nav>

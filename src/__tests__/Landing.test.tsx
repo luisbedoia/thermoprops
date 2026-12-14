@@ -27,8 +27,8 @@ describe("Landing", () => {
     );
     // Each from the opening, and again from its own band.
     for (const [name, href] of [
-      [/Open the Worksheet/, "/worksheet"],
-      [/Open the State Explorer/, "/explorer"],
+      [/Open the Worksheet/, "/worksheet/"],
+      [/Open the State Explorer/, "/explorer/"],
     ] as const) {
       const links = screen.getAllByRole("link", { name });
       expect(links).toHaveLength(2);
@@ -44,7 +44,7 @@ describe("Landing", () => {
     );
     const link = screen.getByRole("link", { name: "Refrigeration" });
     const url = new URL(link.getAttribute("href")!, "http://x");
-    expect(url.pathname).toBe("/worksheet");
+    expect(url.pathname).toBe("/worksheet/");
     expect(url.searchParams.get("s")).toBe(
       TEMPLATES.find((t) => t.id === "refrigeration")!.source,
     );
@@ -94,13 +94,13 @@ describe("Landing, with work saved in this browser", () => {
     const links = await screen.findAllByRole("link", {
       name: /Continue your worksheet/,
     });
-    for (const l of links) expect(l).toHaveAttribute("href", "/worksheet");
+    for (const l of links) expect(l).toHaveAttribute("href", "/worksheet/");
     expect(screen.getByText(/R134a · 2 states/)).toBeInTheDocument();
     // The explorer's settings page offers to continue or to start again.
     for (const l of screen.getAllByRole("link", {
       name: /Open the State Explorer/,
     }))
-      expect(l).toHaveAttribute("href", "/explorer");
+      expect(l).toHaveAttribute("href", "/explorer/");
     expect(screen.getByText(/Water · 1 state/)).toBeInTheDocument();
     localStorage.clear();
   });

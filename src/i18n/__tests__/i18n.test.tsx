@@ -88,7 +88,7 @@ describe("the app in Spanish", () => {
     ).toBeVisible();
     expect(
       screen.getByRole("link", { name: /Abrir la Hoja de trabajo/ }),
-    ).toHaveAttribute("href", "/worksheet");
+    ).toHaveAttribute("href", "/worksheet/");
     expect(screen.getByRole("link", { name: "Ciclo Brayton" })).toBeVisible();
     expect(screen.getByRole("button", { name: /English/ })).toHaveAttribute(
       "lang",

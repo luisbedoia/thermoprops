@@ -33,7 +33,7 @@ export function Home() {
             )}
           </p>
           <div className="home__actions">
-            <Link to="/worksheet" className="home__primary">
+            <Link to="/worksheet/" className="home__primary">
               {worksheet
                 ? tr("Continue your worksheet", "Continuar tu hoja de trabajo")
                 : tr("Open the Worksheet", "Abrir la Hoja de trabajo")}
@@ -71,14 +71,14 @@ export function Home() {
             {explorer ? (
               <>
                 <Link
-                  to={{ pathname: "/workspace", search: explorer.search }}
+                  to={{ pathname: "/workspace/", search: explorer.search }}
                   className="home__primary"
                 >
                   {tr("Continue with", "Continuar con")} {explorer.summary}
                   <ArrowRight aria-hidden="true" />
                 </Link>
                 {/* Its settings page asks before the saved one goes. */}
-                <Link to="/explorer" className="home__secondary">
+                <Link to="/explorer/" className="home__secondary">
                   {tr(
                     "Start a new workspace",
                     "Empezar un nuevo espacio de trabajo",
@@ -86,7 +86,7 @@ export function Home() {
                 </Link>
               </>
             ) : (
-              <Link to="/explorer" className="home__primary">
+              <Link to="/explorer/" className="home__primary">
                 {tr(
                   "Open the State Explorer",
                   "Abrir el Explorador de estados",

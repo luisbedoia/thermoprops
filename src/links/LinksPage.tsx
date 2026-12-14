@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { localizedPath, locale, tr } from "../i18n";
+import { folder, localizedPath, locale, tr } from "../i18n";
 import { TEMPLATES } from "../dsl/templates";
 import "../fluids/Fluids.css";
 import { API, FLUID_NAMES, SITE, SYNTAX, worksheetLink } from "./links";
@@ -206,7 +206,7 @@ export function LinksPage() {
                 superheated vapor) and diagrams, as HTML:{" "}
                 <code>{SITE}/fluids/r134a/</code>, in Spanish{" "}
                 <code>{SITE}/es/fluidos/r134a/</code>. All of them:{" "}
-                <Link to={localizedPath("/fluids", locale)!}>
+                <Link to={folder(localizedPath("/fluids", locale)!)}>
                   {tr("fluids", "fluidos")}
                 </Link>
                 .
@@ -216,7 +216,10 @@ export function LinksPage() {
                 presión, vapor sobrecalentado) y sus diagramas, en HTML:{" "}
                 <code>{SITE}/es/fluidos/r134a/</code>, en inglés{" "}
                 <code>{SITE}/fluids/r134a/</code>. Todos:{" "}
-                <Link to={localizedPath("/fluids", locale)!}>fluidos</Link>.
+                <Link to={folder(localizedPath("/fluids", locale)!)}>
+                  fluidos
+                </Link>
+                .
               </>,
             )}
           </li>

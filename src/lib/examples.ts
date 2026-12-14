@@ -4,7 +4,7 @@ import { TEMPLATES } from "../dsl/templates";
 export function exampleLink(id: string) {
   const t = TEMPLATES.find((x) => x.id === id)!;
   return {
-    pathname: "/worksheet",
+    pathname: "/worksheet/",
     search: `?${new URLSearchParams({ s: t.source }).toString()}`,
   };
 }

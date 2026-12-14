@@ -14,7 +14,7 @@ describe("prerender", () => {
     const html = prerender("/");
     expect(html).toContain("Thermodynamic states, worked out");
     expect(html).toContain("30 fluids and refrigerants");
-    expect(html).toContain('href="/worksheet"');
+    expect(html).toContain('href="/worksheet/"');
   });
 
   it("writes the computing pages as they look while CoolProp loads", () => {
@@ -42,7 +42,7 @@ describe("prerender in Spanish", { timeout: 30_000 }, () => {
     const html = prerender("/es");
     expect(html).toContain("Estados termodinámicos, resueltos");
     expect(html).toContain("Abrir la Hoja de trabajo");
-    expect(html).toContain('href="/worksheet"');
+    expect(html).toContain('href="/worksheet/"');
     expect(LANDING.title).toContain("Calculadora");
   });
 });

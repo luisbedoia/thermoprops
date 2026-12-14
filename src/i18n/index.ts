@@ -60,6 +60,14 @@ export const count = (n: number, one: string, many: string) =>
 /** A worker's name carrying the page's language, read back by `detect`. */
 export const workerName = (name: string) => `${name}:${locale}`;
 
+/**
+ * A router path as the built pages are served, folder-style: "/es/",
+ * "/fluids/r134a/". Links use it: GitHub Pages answers the address without
+ * the slash with a redirect, which crawlers follow at a cost.
+ */
+export const folder = (path: string) =>
+  path.endsWith("/") ? path : `${path}/`;
+
 /** The landing in a language: "/" (English) or "/es" (Spanish), router paths. */
 export const landingPath = (l: Locale = locale) => (l === "es" ? "/es" : "/");
 
@@ -106,6 +114,5 @@ export function setLocale(next: Locale) {
   const other = localizedPath(appPath(), next);
   if (other === null) return location.reload();
   const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-  // Folder-style, as the built pages are served: "/es/", "/fluids/r134a/".
-  location.assign(base + (other === "/" ? "/" : `${other}/`) + location.search);
+  location.assign(base + folder(other) + location.search);
 }
